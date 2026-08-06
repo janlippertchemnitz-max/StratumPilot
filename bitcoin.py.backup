@@ -1,0 +1,18 @@
+import zmq
+
+context = zmq.Context()
+
+socket = context.socket(zmq.SUB)
+socket.connect("tcp://127.0.0.1:28332")
+
+socket.setsockopt(zmq.SUBSCRIBE, b"rawblock")
+
+print("🟢 Warte auf neue Bitcoin Blöcke...")
+
+while True:
+    topic, body, sequence = socket.recv_multipart()
+
+    print("=" * 60)
+    print("📦 Neuer Block erkannt!")
+    print(f"Topic: {topic.decode()}")
+    print(f"Blockgröße: {len(body)} Bytes")
