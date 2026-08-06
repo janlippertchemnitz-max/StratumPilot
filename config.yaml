@@ -1,11 +1,8 @@
 bitaxe:
   url: http://192.168.188.31
-
 bitcoin:
   zmq: tcp://127.0.0.1:28332
-
 strategy:
-  solo_probability: 20
-
+  solo_probability: 50
 logging:
   level: INFO
